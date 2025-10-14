@@ -6,17 +6,17 @@ from dotenv import load_dotenv  # type: ignore
 from logger import logger
 from modules.fetch_invoices import fetch_invoices
 from tenacity import retry, stop_after_attempt, wait_exponential  # type: ignore
-from ratelimit import limits, sleep_and_retry  # type: ignore
+# from ratelimit import limits, sleep_and_retry  # type: ignore
 from modules.post_2_dolce import update_invoice_metadata  # type: ignore
 from modules.invoice_status import einvoice_status
 
 load_dotenv()
 
-CALLS_PER_MINUTE = 3
-PERIOD_IN_SECONDS = 60
+# CALLS_PER_MINUTE = 3
+# PERIOD_IN_SECONDS = 60
 
-@sleep_and_retry
-@limits(calls=CALLS_PER_MINUTE, period=PERIOD_IN_SECONDS)
+# @sleep_and_retry
+# @limits(calls=CALLS_PER_MINUTE, period=PERIOD_IN_SECONDS)
 @retry(stop=stop_after_attempt(3), reraise=True, wait=wait_exponential(multiplier=1, min=2, max=10))
 def post_2_cleartax(final_payload, invoice_number, db_id):
     try:
